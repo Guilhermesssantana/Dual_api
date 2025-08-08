@@ -1,0 +1,51 @@
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duas APIs</title>
+<style>
+body{
+font-family:sans-serif;
+text-align: center;
+padding: 20px;
+}
+input,button
+{
+padding: 5px;
+margin:5px
+}
+img{ 
+max-width: 300px;
+margin-top: 10px;
+border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<h2>Buscar Endereço(ViaCEP)</h2>
+<input id="cep" placeholder="Digite o CEP">
+<button onclick="buscarCep()">Buscar</button>
+<div id="endereco" alt=""></div> 
+
+<h2>Foto Aleatória de Cachorro</h2>
+<button onclick="fotoCachorro()">Ver foto</button>
+<div><img id="dog" alt=""></div> 
+<script>
+async function buscarCep(){
+let cep=document.getElementById('cep').value.replace(/\D/g,'');
+if(cep.length!==8) return alert("CEP inválido");
+let r=await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+
+let d=await r.json();
+document.getElementById('endereco').innerText=d.erro?"CEP não encontrado":`${d.logradouro},${d.bairro},${d.localidade}-${d.uf}`;
+}
+
+async function fotoCachorro(){
+let r=await fetch("https://dog.ceo/api/breeds/image/random");
+let d=await r.json();
+document.getElementById('dog').src=d.message;
+}
+</script>
+
+</body>
+</html>
